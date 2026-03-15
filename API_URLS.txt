@@ -1,0 +1,421 @@
+================================================================================
+RIDE TRACKER - API URLs WITH SAMPLE REQUEST & RESPONSE BODIES
+================================================================================
+Base URL: http://127.0.0.1:8000/api/
+Content-Type for JSON: application/json
+================================================================================
+
+
+----------------------------------------
+PERSON
+----------------------------------------
+
+--- GET /api/persons/
+List all persons.
+
+Request:  (no body)
+
+Response: 200 OK
+[
+  {
+    "id": 1,
+    "username": "jane",
+    "email": "jane@example.com",
+    "phone": "+919876543210",
+    "first_name": "Jane",
+    "last_name": "Doe",
+    "role": 1,
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-03-01T10:00:00Z",
+    "last_login": null
+  }
+]
+
+
+--- POST /api/persons/
+Create a person (register).
+
+Request:
+{
+  "username": "jane",
+  "email": "jane@example.com",
+  "password": "secret123",
+  "phone": "+919876543210",
+  "first_name": "Jane",
+  "last_name": "Doe",
+  "role": 1,
+  "is_staff": false,
+  "is_active": true
+}
+
+Response: 201 Created
+{
+  "id": 1,
+  "username": "jane",
+  "email": "jane@example.com",
+  "phone": "+919876543210",
+  "first_name": "Jane",
+  "last_name": "Doe",
+  "role": 1,
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-03-01T10:00:00Z",
+  "last_login": null
+}
+
+
+--- GET /api/persons/<id>/
+Retrieve a person.
+
+Request:  (no body)
+
+Response: 200 OK
+{
+  "id": 1,
+  "username": "jane",
+  "email": "jane@example.com",
+  "phone": "+919876543210",
+  "first_name": "Jane",
+  "last_name": "Doe",
+  "role": 1,
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-03-01T10:00:00Z",
+  "last_login": null
+}
+
+
+--- PUT /api/persons/<id>/
+Full update (all fields). PATCH also supported for partial update.
+
+Request:
+{
+  "username": "jane",
+  "email": "jane_new@example.com",
+  "phone": "+919876543211",
+  "first_name": "Jane",
+  "last_name": "Doe",
+  "role": 1,
+  "is_staff": false,
+  "is_active": true
+}
+
+Response: 200 OK
+{
+  "id": 1,
+  "username": "jane",
+  "email": "jane_new@example.com",
+  "phone": "+919876543211",
+  "first_name": "Jane",
+  "last_name": "Doe",
+  "role": 1,
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-03-01T10:00:00Z",
+  "last_login": null
+}
+
+
+--- DELETE /api/persons/<id>/
+Delete a person.
+
+Request:  (no body)
+
+Response: 204 No Content
+
+
+----------------------------------------
+RIDES
+----------------------------------------
+
+--- GET /api/rides/
+List all rides.
+
+Request:  (no body)
+
+Response: 200 OK
+[
+  {
+    "id": 1,
+    "origin": "Mumbai",
+    "destination": "Pune",
+    "stops": [1, 2],
+    "vehicle": 1,
+    "days_of_week": [0, 2, 4],
+    "driver_details": {},
+    "seat_price": "150.00",
+    "is_active": false,
+    "created_at": "2026-03-01T10:00:00Z",
+    "updated_at": "2026-03-01T10:00:00Z"
+  }
+]
+
+
+--- POST /api/rides/
+Create a ride.
+
+Request:
+{
+  "origin": "Mumbai",
+  "destination": "Pune",
+  "stops": [1, 2],
+  "vehicle": 1,
+  "days_of_week": [0, 2, 4],
+  "driver_details": {},
+  "seat_price": "150.00",
+  "is_active": false
+}
+
+Response: 201 Created
+{
+  "id": 1,
+  "origin": "Mumbai",
+  "destination": "Pune",
+  "stops": [1, 2],
+  "vehicle": 1,
+  "days_of_week": [0, 2, 4],
+  "driver_details": {},
+  "seat_price": "150.00",
+  "is_active": false,
+  "created_at": "2026-03-01T10:00:00Z",
+  "updated_at": "2026-03-01T10:00:00Z"
+}
+
+
+--- GET /api/rides/<id>/
+Retrieve a ride.
+
+Request:  (no body)
+
+Response: 200 OK
+{
+  "id": 1,
+  "origin": "Mumbai",
+  "destination": "Pune",
+  "stops": [1, 2],
+  "vehicle": 1,
+  "days_of_week": [0, 2, 4],
+  "driver_details": {},
+  "seat_price": "150.00",
+  "is_active": false,
+  "created_at": "2026-03-01T10:00:00Z",
+  "updated_at": "2026-03-01T10:00:00Z"
+}
+
+
+--- PUT /api/rides/<id>/  or  PATCH /api/rides/<id>/
+Update a ride.
+
+Request (PATCH partial):
+{
+  "is_active": true
+}
+
+Response: 200 OK
+{
+  "id": 1,
+  "origin": "Mumbai",
+  "destination": "Pune",
+  "stops": [1, 2],
+  "vehicle": 1,
+  "days_of_week": [0, 2, 4],
+  "driver_details": {},
+  "seat_price": "150.00",
+  "is_active": true,
+  "created_at": "2026-03-01T10:00:00Z",
+  "updated_at": "2026-03-08T12:00:00Z"
+}
+
+
+--- DELETE /api/rides/<id>/
+Delete a ride.
+
+Request:  (no body)
+
+Response: 204 No Content
+
+
+----------------------------------------
+RIDE DAY STATUS
+----------------------------------------
+
+--- GET /api/ride-day-status/<id>/
+Retrieve a ride day status (not in urls; use ride detail or list if exposed elsewhere).
+(Only update endpoint is defined.)
+
+
+--- PATCH /api/ride-day-status/<id>/
+Update ride day status (start_time, end_time, is_running/is_active).
+
+Request:
+{
+  "start_time": "08:00:00",
+  "end_time": "10:30:00",
+  "is_active": true
+}
+
+Response: 200 OK
+{
+  "id": 1,
+  "ride": 1,
+  "date": "2026-03-10",
+  "start_time": "08:00:00",
+  "end_time": "10:30:00",
+  "is_active": true,
+  "booked_seats": 2,
+  "empty_seats": 2
+}
+
+
+----------------------------------------
+RIDE REQUESTS
+----------------------------------------
+
+--- POST /api/ride-requests/
+Create a ride request (ride + date identify the day; passenger is required).
+
+Request:
+{
+  "ride": 1,
+  "date": "2026-03-15",
+  "passenger": 2,
+  "payment_proof": null,
+  "is_active": true
+}
+
+Response: 201 Created
+{
+  "id": 1,
+  "ride": 1,
+  "date": "2026-03-15",
+  "ride_date": "2026-03-15",
+  "passenger": 2,
+  "payment_proof": null,
+  "status": "PENDING",
+  "is_active": true,
+  "created_at": "2026-03-08T12:00:00Z"
+}
+
+Error (no seats): 400 Bad Request
+{
+  "non_field_errors": ["No seats available for this ride on the selected date."]
+}
+
+
+--- GET /api/ride-requests/<id>/  (if implemented via RetrieveUpdateDestroy)
+--- PATCH /api/ride-requests/<id>/
+Update ride request (e.g. upload payment_proof).
+
+Request (multipart/form-data for file, or JSON for other fields):
+{
+  "payment_proof": "<file>",
+  "is_active": true
+}
+
+Response: 200 OK
+{
+  "id": 1,
+  "ride": 1,
+  "ride_date": "2026-03-15",
+  "passenger": 2,
+  "payment_proof": "/media/payment_proofs/receipt.pdf",
+  "status": "PENDING",
+  "is_active": true,
+  "created_at": "2026-03-08T12:00:00Z"
+}
+
+
+--- POST /api/ride-requests/<id>/approve/
+Approve or reject a ride request.
+
+Request:
+{
+  "status": "APPROVED"
+}
+or
+{
+  "status": "REJECTED"
+}
+
+Response: 200 OK
+{
+  "id": 1,
+  "ride": 1,
+  "date": "2026-03-15",
+  "ride_date": "2026-03-15",
+  "passenger": 2,
+  "payment_proof": null,
+  "status": "APPROVED",
+  "is_active": true,
+  "created_at": "2026-03-08T12:00:00Z"
+}
+
+Error (invalid status): 400 Bad Request
+{
+  "detail": "Invalid status. Use APPROVED or REJECTED."
+}
+
+Error (no seats when approving): 400 Bad Request
+{
+  "detail": "No seats available for this ride on the selected date."
+}
+
+
+----------------------------------------
+RIDE SUBSCRIPTIONS (PERMANENT MEMBERS)
+----------------------------------------
+
+--- POST /api/ride-subscriptions/
+Add a permanent member to a ride. Checks subscription capacity and populates
+RideDayStatus for remaining days in the month; returns any unavailable dates.
+
+Request:
+{
+  "ride": 1,
+  "passenger": 2,
+  "is_active": true
+}
+
+Response (all days available): 201 Created
+{
+  "subscription": {
+    "id": 1,
+    "ride": 1,
+    "passenger": 2,
+    "is_active": true,
+    "created_at": "2026-03-08T12:00:00Z"
+  }
+}
+
+Response (some days full): 207 Multi-Status
+{
+  "subscription": {
+    "id": 1,
+    "ride": 1,
+    "passenger": 2,
+    "is_active": true,
+    "created_at": "2026-03-08T12:00:00Z"
+  },
+  "detail": "Subscription created, but no seats available on some days."
+}
+(Subscription object may include "unavailable_dates": ["2026-03-18", "2026-03-25"] if exposed in serializer.)
+
+Error (no subscription slots): 400 Bad Request
+{
+  "detail": "No subscription slots available for this ride."
+}
+
+
+================================================================================
+NOTES
+================================================================================
+- days_of_week: list of weekday numbers (0=Monday .. 6=Sunday).
+- Role IDs: create via Django admin or a roles API if present; typical values
+  from RoleType: ADMIN, RIDE_OWNER, DRIVER, PASSENGER.
+- For file upload (payment_proof), use multipart/form-data and field name
+  payment_proof.
+- Replace <id> with the actual integer primary key.
+- Ride model may expose proposed_fare, name, owner, driver instead of
+  seat_price/driver_details depending on serializer; adjust request/response
+  bodies accordingly.

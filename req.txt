@@ -1,0 +1,15 @@
+Functional Requirements
+- List of rides between districts
+- On opening a ride, list of destinations in the route, can add upto n destinations in the route, make n configurable through external API
+- Select/Deselect a day on which ride will run. Optionally set dates in advance
+- Create a ride: places, vehicle and driver details, individual seat price
+- Approve request to accept a passenger for x number of days, optionally add payment screenshot
+- 
+- Normal user can select a seat in a ride for a particular date 
+
+To be implemented a little while later
+- App invite if user not found
+
+Currently out of scope
+- Live Location Tracking or something similar to where's my train
+- Text block when creating, accepting, rejecting ride requests
